@@ -1,9 +1,16 @@
-# MCO1 Clock Output (PA8)
+# HSI Clock Measurement (project: `HSI_Measurement`)
 
 Configures the STM32F446RE's **MCO1** (Microcontroller Clock Output 1) to route
 the internal HSI oscillator out onto pin **PA8**, so it can be observed
 directly on a logic analyzer (Digilent Analog Discovery 3 / WaveForms) instead
 of just trusting the datasheet that the clock is running.
+
+Built as an empty STM32CubeIDE project named `HSI_Measurement`; only `Src/main.c`
+is hand-written — `Inc/`, `Startup/`, the linker scripts, and the Debug build
+output are IDE-generated and not tracked here.
+
+**Project setting:** FPU is configured for **software implementation**
+(not hardware) in this project.
 
 ## What the code does
 

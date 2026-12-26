@@ -11,7 +11,7 @@ Board: STM32 NUCLEO-F446RE (STM32F446RE, Cortex-M4)
 
 ## Topics so far
 
-- [`MCO1_Clock_Output`](./MCO1_Clock_Output) — routing the HSI clock out on PA8
-  via MCO1, and verifying it with a logic analyzer. Also the entry point into
-  learning how SWO/ITM debug tracing works on the Cortex-M4 (how `printf`-style
-  output gets off the chip with no display attached).
+- [`HSI_Clock_Measurement`](./HSI_Clock_Measurement) — routing the HSI clock
+  out on PA8 via MCO1, and verifying it with a logic analyzer. Also the entry
+  point into learning how SWO/ITM debug tracing works on the Cortex-M4 (how
+  `printf`-style output gets off the chip with no display attached).
