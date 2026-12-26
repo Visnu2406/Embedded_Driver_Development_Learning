@@ -45,3 +45,30 @@ and this clock-output capture don't electrically conflict — the only
 practical caveat is making sure the program is actually *running* (resumed
 past any breakpoint, not halted) while capturing, since a halted core won't
 necessarily keep toggling the output.
+
+## What I learned: MCO1 vs. actually enabling HSI
+
+Something I had to get straight: selecting HSI as the MCO1 output and
+*enabling* HSI are two completely different things.
+
+- **HSION (`RCC_CR` bit 0)** is the literal on/off switch for the HSI
+  oscillator circuit itself — the thing that actually generates the 16 MHz
+  signal inside the chip. Without it set, there's no 16 MHz signal anywhere
+  on the chip, not even internally.
+- **MCO1 select (`RCC_CFGR` bits 21-22)** doesn't generate anything. It's
+  just a multiplexer that picks an *already-running* clock and routes it out
+  to pin PA8 so it can be seen externally — like a security-camera selector
+  switch: flipping it to "Camera 3" doesn't turn Camera 3 on, it just decides
+  which already-recording feed shows on the monitor.
+
+My code never touches HSION directly, and it still works, because **HSI is
+already enabled by default** the moment the chip powers on or resets — it's
+the fallback clock the chip boots up on automatically, before any of my code
+even runs. All my MCO1 bits do is say "show me whatever HSI is doing" — HSI
+was already alive and running the whole time, courtesy of the reset
+defaults.
+
+The one case I'd actually need to touch HSION myself: if HSI had been
+previously switched off (say, after switching to HSE or a PLL and disabling
+HSI to save power). Then MCO1 would just be routing a dead signal, and I'd
+see a flat line on the logic analyzer instead of a clock.
