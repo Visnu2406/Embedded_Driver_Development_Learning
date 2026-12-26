@@ -37,16 +37,6 @@ seeing a clean, steady HSI waveform on PA8 on the logic analyzer confirmed the
 RCC mux, the GPIO alternate-function wiring, and the AF-number lookup were all
 correct.
 
-It also became the natural entry point into learning **SWO (Serial Wire
-Output) and ITM (Instrumentation Trace Macrocell)**: once a debug probe is
-attached and can observe signals coming off the chip, the next question is
-how that same kind of path lets you get `printf`-style debug output off a
-board that has no screen at all. That's a separate signal (SWO, alongside
-SWDIO/SWCLK) and a different mechanism (ITM stimulus ports packetizing data
-and shifting it out bit by bit), but it's conceptually the same idea as this
-exercise: the chip doesn't "display" anything itself, it just pushes signals
-out a pin for an external device to pick up and interpret.
-
 ## Note
 
 One thing worth being precise about: SWD (used for normal debugging in
