@@ -37,6 +37,12 @@ seeing a clean, steady HSI waveform on PA8 on the logic analyzer confirmed the
 RCC mux, the GPIO alternate-function wiring, and the AF-number lookup were all
 correct.
 
+![HSI clock captured on PA8 via logic analyzer, measured at ~16.58 MHz](./images/waveforms_capture.jpg)
+
+Captured with Digilent WaveForms on a Digilent Analog Discovery 3: a clean,
+steady square wave on PA8, measuring ~16.58 MHz &mdash; within the HSI's
+typical datasheet tolerance of its nominal 16 MHz.
+
 ## Note
 
 One thing worth being precise about: SWD (used for normal debugging in
