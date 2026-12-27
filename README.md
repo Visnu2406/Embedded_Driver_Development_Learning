@@ -13,3 +13,6 @@ Board: STM32 NUCLEO-F446RE (STM32F446RE, Cortex-M4)
 
 - [`HSI_Clock_Measurement`](./HSI_Clock_Measurement) — routing the HSI clock
   out on PA8 via MCO1, and verifying it with a logic analyzer.
+- [`HSE_Clock_Measurement`](./HSE_Clock_Measurement) — same idea with HSE
+  instead, including the Nucleo-specific HSE bypass-mode wrinkle (no onboard
+  crystal) and an MCO1 prescaler experiment.
