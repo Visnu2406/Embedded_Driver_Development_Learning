@@ -83,3 +83,10 @@ cursor isn't perfectly precise, and over a single short cycle that small
 placement error is a big chunk of the total. Spreading the same measurement
 across more cycles (I used 2) makes that same small error a much smaller
 fraction of the total, so the reading comes out far more accurate.
+
+## What I learned: HSEBYP has to be set before HSEON
+
+`HSEBYP` can only be changed while HSE is off. Once `HSEON` turns HSE on, the
+chip locks `HSEBYP` and won't let you change it anymore. So the order isn't
+optional — it has to be: set `HSEBYP` first, then turn on `HSEON` second.
+Doing it the other way around just gets silently ignored by the hardware.
