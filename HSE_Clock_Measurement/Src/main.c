@@ -89,6 +89,7 @@ int main(void)
 
 	// Optional, but doing it for testing: setting a pre-scalar for the external clock by 4 (8 Mhz / 4 = 2 MHz)
 	// bits 26:24 MCO1PRE: MCO1 pre-scaler. divide by: 110
+	
 	//*pRccCfgr &= ~(0x7 << 24);
 	//*pRccCfgr |= (1 << 25);
 	//*pRccCfgr |= (1 << 26);
