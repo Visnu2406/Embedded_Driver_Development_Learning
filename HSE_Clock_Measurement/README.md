@@ -54,6 +54,13 @@ ST-LINK-sourced HSE signal precisely.
 
 ![HSE clock on PA8, measured at exactly 8 MHz across 2 cycles](./images/waveforms_capture.jpg)
 
+**With the MCO1PRE divide-by-4 prescaler enabled** (tested during development,
+left commented out in the final code — see step 6 above), the same signal
+measured a clean **2 MHz** (8 MHz ÷ 4), confirming the prescaler bits work
+correctly on top of the HSE source:
+
+![HSE clock on PA8 with MCO1PRE divide-by-4 prescaler enabled, measured at 2 MHz](./images/waveforms_capture_prescaler_div4.jpg)
+
 ## What I learned: quantization error in cursor measurements
 
 My first attempt measured across only a single cycle and read back a noisy
