@@ -61,19 +61,25 @@ correctly on top of the HSE source:
 
 ![HSE clock on PA8 with MCO1PRE divide-by-4 prescaler enabled, measured at 2 MHz](./images/waveforms_capture_prescaler_div4.jpg)
 
-## What I learned: quantization error in cursor measurements
+## What I learned: the HSERDY wait loop
 
-My first attempt measured across only a single cycle and read back a noisy
-~7.7 MHz instead of a clean 8 MHz. That gap wasn't the clock itself being
-inconsistent — a crystal-derived clock (this HSE signal included) is stable
-to within parts-per-million, nothing like HSI's internal RC-oscillator
-tolerance.
+```c
+while(!(*pRccCr & (1 << 17)));
+```
 
-The real cause was **quantization error**: at a 100 MHz sample rate, each
-sample is 10 ns apart, so a cursor can only land on one of those 10 ns ticks.
-Over a single ~125 ns period, being off by even one sample is a large
-percentage error. Spreading the same cursor placement across many more
-cycles keeps that fixed ±10 ns error the same in absolute terms, but shrinks
-it to a tiny fraction of the much larger total time span — which is exactly
-why measuring across 2 cycles (and, in general, as many cycles as
-practical) gives a far more accurate reading than measuring just one.
+Bit 17 (`HSERDY`) is a **read-only status flag** — the code never writes to
+it. The hardware itself flips it to 1 once HSE is stable, completely on its
+own. This loop just keeps re-reading that bit over and over, as fast as the
+CPU can, until the hardware finally sets it — at which point the loop exits
+and the code moves on to switching SYSCLK over to HSE. It has to come
+*after* turning HSE on (`HSEON`) and *before* the switch to HSE, since the
+flag only becomes true once HSE is actually running.
+
+## What I learned: measure across more cycles for a cleaner reading
+
+My first attempt measured across just 1 cycle and got a noisy ~7.7 MHz
+instead of a clean 8 MHz. The clock itself wasn't the problem — placing the
+cursor isn't perfectly precise, and over a single short cycle that small
+placement error is a big chunk of the total. Spreading the same measurement
+across more cycles (I used 2) makes that same small error a much smaller
+fraction of the total, so the reading comes out far more accurate.
