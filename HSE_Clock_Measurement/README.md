@@ -5,9 +5,12 @@ Follow-up to [`HSI_Clock_Measurement`](../HSI_Clock_Measurement): same idea
 logic analyzer), but this time using **HSE** (the High-Speed External clock)
 instead of the internal HSI oscillator.
 
-Built as an empty STM32CubeIDE project named `HSE_Measurement`; only
-`Src/main.c` is hand-written — `Inc/`, `Startup/`, the linker scripts, and the
-Debug build output are IDE-generated and not tracked here.
+Built as an empty STM32CubeIDE project named `HSE_Measurement`. `Src/main.c` is
+hand-written; `Startup/`, the linker scripts (`STM32F446RETX_FLASH.ld`,
+`STM32F446RETX_RAM.ld`), and the `.launch` debug config are IDE-generated
+(identical across every project here, since they're generated per-microcontroller,
+not per-application) and included for completeness. The `Debug/` build output
+itself is not tracked.
 
 ## The Nucleo-specific wrinkle: no crystal on the board
 
